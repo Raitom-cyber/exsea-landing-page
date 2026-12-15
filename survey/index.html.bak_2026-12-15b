@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Car Import Guide — EXSEA (2 quick questions)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0f2f45;--blue:#0b7fc0;--orange:#ff7a00;--green:#25d366;--bg:#f4f7fa;--ink:#16232d;--mut:#5b6b77}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#0f2f45,#0b4f78);color:#fff;padding:20px 16px 22px;border-bottom:5px solid var(--orange)}
+.hw{max-width:640px;margin:0 auto;display:flex;gap:16px;align-items:center}
+.cover{flex:0 0 100px;height:146px;border-radius:6px 10px 10px 6px;background:linear-gradient(160deg,#fff,#e6f1f9);color:var(--navy);padding:9px 8px;box-shadow:4px 6px 0 #ffffff33,0 6px 16px #0006;font:800 11px/1.2 Arial;position:relative;transform:rotate(-4deg)}
+.cover{overflow:hidden}.cover b{display:block;font-size:15px;color:var(--orange);margin-bottom:4px}.cover .cl{display:block;font-size:9.5px;line-height:1.3}@media(max-width:520px){.cover{flex-basis:78px;height:104px}.cover b{font-size:14px}.cover .cl{display:none}}.cover i{position:absolute;bottom:8px;left:8px;right:8px;font:700 9px Arial;color:var(--mut);font-style:normal}
+.free{display:inline-block;background:var(--orange);color:#fff;font:800 13px Arial;padding:3px 10px;border-radius:999px;letter-spacing:.06em}
+header h1{margin:6px 0 4px;font-size:24px;line-height:1.2}header p{margin:0;color:#d6e8f4;font-size:14.5px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.qn{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;font:800 12px Arial;padding:2px 9px;margin-right:6px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;padding:11px;border:1px solid #c8d3dc;border-radius:8px;font:inherit}
+textarea{min-height:80px}.opt{display:flex;gap:9px;align-items:center;margin:6px 0;font-weight:400;padding:9px 10px;border:1px solid #dfe6ec;border-radius:9px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--orange);background:#fff6ee}
+.btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;border:0;font:800 18px Arial;cursor:pointer;text-decoration:none;margin:10px 0}
+.b-or{background:var(--orange);color:#fff;box-shadow:0 4px 0 #c75f00}.b-or:active{transform:translateY(2px);box-shadow:0 2px 0 #c75f00}
+.b-wa{background:var(--green);color:#fff}.b-bl{background:var(--blue);color:#fff}.b-nv{background:var(--navy);color:#fff}
+.small{font-size:13px;color:var(--mut)}#ok{display:none;background:#e8f8ee;border:2px solid var(--green)}
+.req:after{content:" *";color:#c0392b}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+details{margin-top:14px;border-top:1px dashed #cfd9e1;padding-top:8px}summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.err{color:#c0392b;font-size:14px;font-weight:700;display:none;margin-top:6px}
+.get{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}.get span{background:#eef5fb;border-radius:999px;padding:3px 10px;font-size:13px;color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div class="hw">
+  <div class="cover"><b>Car Import Guide</b><span class="cl">23 terms · sample Invoice &amp; B/L · calculator</span><i>EXSEA · JAPAN</i></div>
+  <div><span class="free">FREE · 60 SECONDS</span>
+  <h1>Answer 2 quick questions — get your free Car Import Guide</h1>
+  <p>Open it right after you answer. Your <b>country version</b> (with your port and a price calculator) follows within 1 business day.</p></div>
+</div></header>
+<main>
+  <div class="card" id="ok">
+    <b style="font-size:19px">Thank you — your guide is ready.</b>
+    <a class="btn b-or" id="guide" href="#">📘 Open my free Car Import Guide</a>
+    <p>Tom from EXSEA will send your <b>country version</b> (your port, FOB / C&amp;F / CIF and a price calculator) within 1 business day<span id="via"></span>.</p>
+    <a class="btn b-wa" id="wa2" href="#">Message Tom on WhatsApp now</a>
+    <a class="btn b-bl" id="site2" href="#">See live stock on the new EXSEA website</a>
+  </div>
+
+  <form class="card" id="f" novalidate>
+    <label><span class="qn">1 / 2</span>What is making car importing hard for you right now? <span class="small">(choose any)</span></label>
+    <div id="diff"></div>
+    <div class="err" id="e1">Please choose at least one.</div>
+
+    <label><span class="qn">2 / 2</span>What would help you most?</label>
+    <div id="wish"></div>
+    <div class="err" id="e2">Please choose one.</div>
+
+    <label style="margin-top:20px">Where should we send your country version?</label>
+    <label class="req" for="country">Your country</label>
+    <input type="text" id="country" autocomplete="country-name">
+    <div class="row">
+      <div><label for="wa">WhatsApp / phone</label><input type="tel" id="wa" placeholder="+254 7..." autocomplete="tel"></div>
+      <div><label for="email">Email</label><input type="email" id="email" placeholder="you@company.com" autocomplete="email"></div>
+    </div>
+    <div class="err" id="e3">Please give a WhatsApp number or an email, so we can send your country version.</div>
+    <label for="company">Company name <span class="small">(optional)</span></label>
+    <input type="text" id="company" autocomplete="organization">
+
+    <details>
+      <summary>Tell us more (optional) — helps us send the right cars</summary>
+      <label for="name">Your name</label><input type="text" id="name" autocomplete="name">
+      <label for="cars">Which cars or models do you need?</label><input type="text" id="cars" maxlength="120" placeholder="e.g. Toyota Voxy 2019-2021, Honda Fit hybrid">
+      <div class="row">
+        <div><label for="vol">Cars per month</label><select id="vol"><option value="">—</option><option>1-2</option><option>3-5</option><option>6-10</option><option>11+</option></select></div>
+        <div><label for="bud">Budget per car (US$)</label><select id="bud"><option value="">—</option><option>under 5,000</option><option>5,000-10,000</option><option>10,000-20,000</option><option>over 20,000</option></select></div>
+      </div>
+      <label for="more">Anything else?</label><textarea id="more" maxlength="250" placeholder="e.g. our last 3 cars waited 6 weeks for a ship"></textarea>
+    </details>
+
+    <button class="btn b-or" type="submit" id="go">Get my free guide →</button>
+    <div class="get"><span>✓ Free</span><span>✓ Instant</span><span>✓ No spam — we only reply to you</span></div>
+    <p class="small">EXSEA Co., Ltd., 8F Fujihara Bld., 1-18-15 Kyomachibori, Nishi-ku, Osaka, Japan. We use your answer only to reply to you.</p>
+  </form>
+
+  <div class="card">
+    <b>Prefer to talk now?</b>
+    <a class="btn b-wa" id="wa1" href="#">WhatsApp Tom (+81 80 1503 7757)</a>
+    <a class="btn b-nv" id="talk" href="#">Book a free 30-min online call</a>
+  </div>
+</main>
+<script>
+const API = 'https://go.exsea.net/_pick';
+const WA = '818015037757';
+const TALK = 'https://go.exsea.net/TALK-T-survey';
+const GUIDE = 'https://raitom-cyber.github.io/exsea-landing-page/guide/import/';
+const NAMES = {NZ:'New Zealand',UK:'United Kingdom',GB:'United Kingdom',IE:'Ireland',ZW:'Zimbabwe',KE:'Kenya',TZ:'Tanzania',ZM:'Zambia',UG:'Uganda',MT:'Malta',CY:'Cyprus',LK:'Sri Lanka',BD:'Bangladesh',PK:'Pakistan',MN:'Mongolia',CL:'Chile',TT:'Trinidad and Tobago',GY:'Guyana',JM:'Jamaica',BB:'Barbados',BS:'Bahamas',MZ:'Mozambique',BW:'Botswana',ZA:'South Africa',NA:'Namibia',MW:'Malawi',AU:'Australia'};
+const DIFF = ['Shipping space / delays','Freight cost','Finding the right cars at the right price','Import rules / age limits','Duties and taxes in my country','Payment safety / trust','Slow replies from suppliers','Other'];
+const WISH = ['Free 30-min video call','Join an online info session','Just the guide for now'];
+const q = new URLSearchParams(location.search);
+const cc = (q.get('c') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
+const src = (q.get('s') || 'web').replace(/[^a-z0-9]/gi, '').slice(0, 12).toLowerCase() || 'web';
+const $ = id => document.getElementById(id);
+if (NAMES[cc]) $('country').value = NAMES[cc];
+$('diff').innerHTML = DIFF.map((d, i) => '<label class="opt"><input type="checkbox" value="' + d + '" id="d' + i + '"> ' + d + '</label>').join('');
+$('wish').innerHTML = WISH.map((d, i) => '<label class="opt"><input type="radio" name="wish" value="' + d + '" id="w' + i + '"' + (i === 0 ? '' : '') + '> ' + d + '</label>').join('');
+const waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Tom, I am a car importer in ' + (NAMES[cc] || '[country]') + '. I would like my country version of the Car Import Guide.');
+const siteUrl = 'https://cars.exsea.net/?ref=SURVEY_' + (cc || 'XX') + '&utm_source=' + src + '&utm_medium=survey';
+['wa1', 'wa2'].forEach(i => $(i).href = waUrl);
+$('site2').href = siteUrl; $('talk').href = TALK;
+$('guide').href = GUIDE + '?c=' + (cc || 'XX') + '&s=' + src;
+const show = (id, on) => $(id).style.display = on ? 'block' : 'none';
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const diffs = DIFF.filter((d, i) => $('d' + i).checked);
+  const wishEl = document.querySelector('input[name=wish]:checked');
+  const wa = $('wa').value.trim(), email = $('email').value.trim(), country = $('country').value.trim();
+  const okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  show('e1', !diffs.length); show('e2', !wishEl);
+  $('e3').textContent = !okEmail ? 'Please check the email address.' : 'Please give a WhatsApp number or an email, so we can send your country version.';
+  show('e3', (!wa && !email) || !okEmail);
+  $('country').style.borderColor = country ? '' : '#c0392b';
+  if (!diffs.length || !wishEl || (!wa && !email) || !okEmail || !country) { (document.querySelector('.err[style*=block]') || $('country')).scrollIntoView({block: 'center'}); return; }
+  $('go').disabled = true; $('go').textContent = 'Sending...';
+  const c = v => String(v).replace(/\s*\|\s*/g, ' / ').replace(/\s+/g, ' ').trim();
+  const msg = ['CALL: ' + wishEl.value, 'COUNTRY: ' + c(country).slice(0, 40), 'SRC: ' + src, 'VOL: ' + $('vol').value, 'BUDGET: ' + $('bud').value, 'CARS: ' + c($('cars').value).slice(0, 120), 'MORE: ' + c($('more').value)].join(' | ');
+  const body = {market: cc || 'XX', cur: 'USD', agent: 'T', buyer_code: 'SURVEY',
+    buyer: {name: $('name').value, company: $('company').value, wa: wa, email: email, port: country, msg: msg},
+    picks: diffs.map(d => ({ref: 'Q-DIFF', car: d, price: 0, offer: '', note: ''})).concat([{ref: 'Q-CALL', car: wishEl.value, price: 0, offer: '', note: ''}]),
+    list_made: 'survey-2026-12', rate_used: 0};
+  let ok = false;
+  try { const r = await fetch(API, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)}); ok = r.ok; } catch (x) {}
+  if (ok) {
+    try { localStorage.setItem('exsea-contact', JSON.stringify({wa: wa, email: email, country: country, company: $('company').value, cc: cc, src: src})); } catch (x) {}
+    $('via').textContent = wa && email ? ' by WhatsApp or email' : wa ? ' by WhatsApp' : ' by email';
+    $('f').style.display = 'none'; show('ok', true); scrollTo(0, 0);
+  } else { $('go').disabled = false; $('go').textContent = 'Get my free guide →'; alert('Sorry, it did not send. Please message us on WhatsApp instead.'); location.href = waUrl; }
+};
+</script>
+<!--FUSEN--><!--FUSEN-START--><script>window.FUSEN_MODE='customer'</script><script>/* 付箋キット（成長エンジンHQ/付箋キット/fusen.js） */
+/* =========================================================
+   付箋キット fusen.js  v2 (2026-12-15)
+   どのHTMLにも入れる「直したい所に貼る付箋」。何度でも戻って書き足し・修正できる。
+   ・右下「📝 付箋」→「＋付箋を貼る」→ 直したい所をクリック（先に文字を選ぶと、その文言が入る）
+   ・書いた内容は自動保存。閉じても・ページを作り直しても残る（同じ見出し・カードの所に戻る）
+   ・各付箋の「✓」で「直した」に。一覧のコピーは「まだ直していない物」だけ
+   ・「💾 書き出し」で付箋をファイルに保存／「📂 読み込み」で戻す（別のパソコン・アプリでも続きができる）
+   ・お客様に送るファイル：script タグで window.FUSEN_MODE='customer' を先に入れると
+     「Notes / Questions」になり、コピーした質問をWhatsAppやメールで送ってもらえる
+   ・画像にするときは URL に ?shot（付箋を出さない）
+   ========================================================= */
+(function () {
+  if (/[?&]shot\b/.test(location.search)) return;
+  var MODE = window.FUSEN_MODE || 'edit';
+  var FILE = decodeURIComponent(location.pathname.split('/').pop() || 'page');
+  var KEY = 'fusen:' + decodeURIComponent(location.pathname);
+  var KEY2 = 'fusen-name:' + FILE;                      // 場所が変わっても同じファイル名なら拾う
+  var LANG = (document.documentElement.lang || 'ja').slice(0, 2) === 'en' ? 'en' : 'ja';
+  var T = {
+    ja: { main: '📝 付箋', add: '＋付箋を貼る', copy: '📋 一覧をコピー（未修正）', hide: '👁 表示/非表示', exp: '💾 書き出し', imp: '📂 読み込み', clear: '🗑 全部消す',
+          ph: 'どう直したい？（例：ここをもっと短く）', pick: '直したい所をクリック（Escでやめる）', copied: 'コピーしました。Claudeに貼って「付箋どおり直して」',
+          none: '未修正の付箋はありません', sure: '付箋を全部消しますか？（先に💾書き出しがおすすめ）', at: '場所', target: '対象の文言', fix: '直し', head: '【付箋の直し一覧】',
+          done: '直した', undo: '戻す', loaded: '件の付箋を読み込みました' },
+    en: { main: MODE === 'customer' ? '📝 Notes / Questions' : '📝 Notes', add: '+ Add a note here', copy: MODE === 'customer' ? '📋 Copy my questions' : '📋 Copy open notes',
+          hide: '👁 Show/Hide', exp: '💾 Save to file', imp: '📂 Load file', clear: '🗑 Clear all',
+          ph: MODE === 'customer' ? 'Your question or comment…' : 'What should change?', pick: 'Click where your note belongs (Esc to cancel)',
+          copied: MODE === 'customer' ? 'Copied. Paste it to us on WhatsApp or email.' : 'Copied. Paste to Claude: "fix as per notes"',
+          none: 'No open notes', sure: 'Delete all notes?', at: 'Where', target: 'Text', fix: MODE === 'customer' ? 'Question' : 'Fix',
+          head: MODE === 'customer' ? '[My questions about]' : '[Sticky-note fixes]', done: 'Done', undo: 'Reopen', loaded: 'notes loaded' }
+  }[LANG];
+
+  function load() {
+    try { var a = JSON.parse(localStorage.getItem(KEY) || 'null'); if (a) return a; } catch (e) {}
+    try { return JSON.parse(localStorage.getItem(KEY2) || '[]'); } catch (e) { return []; }
+  }
+  var notes = load(), visible = true, picking = false, pendingText = '';
+  function save() { var s = JSON.stringify(notes); try { localStorage.setItem(KEY, s); localStorage.setItem(KEY2, s); } catch (e) {} badge(); }
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.fz-bar{position:fixed;right:18px;bottom:18px;z-index:99999;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif}' +
+    '.fz-bar button{border:0;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px #0003;background:#ffd84d;color:#3a2e00}' +
+    '.fz-bar .fz-sub{display:none;flex-direction:column;gap:6px;align-items:flex-end}.fz-bar.open .fz-sub{display:flex}.fz-bar .fz-sub button{background:#fff;color:#222;font-size:13px}' +
+    '.fz-note{position:absolute;z-index:99998;width:240px;background:#fff6a8;border-radius:4px 4px 14px 4px;box-shadow:2px 4px 12px #0004;font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif;font-size:13px;transform:rotate(-1deg)}' +
+    '.fz-note.done{background:#e2f3e2;opacity:.75}.fz-note.done .fz-h{background:#b9e3b9}' +
+    '.fz-note .fz-h{display:flex;gap:6px;align-items:center;background:#ffe14d;padding:3px 6px 3px 8px;cursor:move;border-radius:4px 4px 0 0;font-weight:800;color:#5a4500}' +
+    '.fz-note .fz-h span{flex:1}.fz-note .fz-h button{cursor:pointer;border:0;background:#ffffff99;border-radius:6px;font-size:12px;font-weight:800;color:#5a4500;padding:1px 6px}' +
+    '.fz-note .fz-q{padding:4px 8px 0;color:#7a5a00;font-size:12px;max-height:48px;overflow:hidden}' +
+    '.fz-note textarea{width:100%;min-height:64px;border:0;background:transparent;resize:vertical;padding:6px 8px;font:inherit;outline:none}' +
+    '.fz-note .fz-t{font-size:10.5px;color:#8a7a40;padding:0 8px 5px;text-align:right}' +
+    '.fz-pin{position:absolute;z-index:99997;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e53935;border:2px solid #fff;box-shadow:0 1px 4px #0006}.fz-pin.done{background:#43a047}' +
+    '.fz-pick,.fz-pick *{cursor:crosshair!important}' +
+    '.fz-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:10px;z-index:100000;font-size:14px}' +
+    '.fz-hidden .fz-note,.fz-hidden .fz-pin{display:none}' +
+    '@media print{.fz-bar,.fz-note,.fz-pin,.fz-toast{display:none!important}}';
+  document.head.appendChild(css);
+
+  function toast(m) { var t = document.createElement('div'); t.className = 'fz-toast'; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2800); }
+  function txt(el) { return (el && el.innerText || '').replace(/\s+/g, ' ').trim(); }
+
+  // ---- 目印（作り直しても同じ所に戻るため）：data-k / id / 見出しの文字 ----
+  function anchorOf(el) {
+    var n = el;
+    while (n && n !== document.body) {
+      if (n.dataset && n.dataset.k) return { k: 'data-k', v: n.dataset.k, el: n };
+      if (n.id && !/^fz/.test(n.id)) return { k: 'id', v: n.id, el: n };
+      if (/^(H1|H2|H3|H4|TR|LI)$/.test(n.tagName)) return { k: 'text', v: n.tagName + '|' + txt(n).slice(0, 40), el: n };
+      n = n.parentElement;
+    }
+    return null;
+  }
+  function findAnchor(a) {
+    if (!a) return null;
+    if (a.k === 'data-k') return document.querySelector('[data-k="' + a.v + '"]');
+    if (a.k === 'id') return document.getElementById(a.v);
+    var p = a.v.split('|'), tag = p.shift(), want = p.join('|');
+    var list = document.getElementsByTagName(tag);
+    for (var i = 0; i < list.length; i++) if (txt(list[i]).slice(0, 40) === want) return list[i];
+    return null;
+  }
+  function posOf(n) {
+    var el = findAnchor(n.a);
+    if (el && el.offsetParent !== null) { var r = el.getBoundingClientRect(); return { x: r.left + window.scrollX + (n.ax || 0), y: r.top + window.scrollY + (n.ay || 0) }; }
+    return { x: n.x, y: n.y };
+  }
+  function whereOf(el) {
+    var parts = [], sec = el.closest ? el.closest('section,header,footer') : null;
+    if (sec) { var h = sec.querySelector('h1,h2'); if (h) parts.push(txt(h)); }
+    var card = el.closest ? el.closest('.card,.step,.box,.role,.doc,tr,li') : null;
+    if (card) { var h2 = card.querySelector('h3,h4,.ab,.doc-t,td'); parts.push(txt(h2 || card).slice(0, 40)); }
+    return parts.join(' > ') || el.tagName.toLowerCase();
+  }
+
+  function draw() {
+    document.querySelectorAll('.fz-note,.fz-pin').forEach(function (e) { e.remove(); });
+    notes.forEach(function (n, i) {
+      var p = posOf(n);
+      var pin = document.createElement('div'); pin.className = 'fz-pin' + (n.done ? ' done' : ''); pin.style.left = p.x + 'px'; pin.style.top = p.y + 'px';
+      document.body.appendChild(pin);
+      var d = document.createElement('div'); d.className = 'fz-note' + (n.done ? ' done' : '');
+      d.style.left = (p.x + 14 + (n.dx || 0)) + 'px'; d.style.top = (p.y + 6 + (n.dy || 0)) + 'px';
+      d.innerHTML = '<div class="fz-h"><span>#' + (i + 1) + (n.done ? ' ✓' : '') + '<\/span><button class="fz-ok"><\/button><button class="fz-x" title="delete">✕<\/button><\/div>' +
+        (n.q ? '<div class="fz-q"><\/div>' : '') + '<textarea><\/textarea><div class="fz-t"><\/div>';
+      if (n.q) d.querySelector('.fz-q').textContent = '「' + n.q + '」';
+      d.querySelector('.fz-ok').textContent = n.done ? T.undo : '✓ ' + T.done;
+      d.querySelector('.fz-t').textContent = (n.up || n.at || '').replace('T', ' ');
+      var ta = d.querySelector('textarea'); ta.placeholder = T.ph; ta.value = n.text || '';
+      ta.addEventListener('input', function () { n.text = ta.value; n.up = new Date().toISOString().slice(0, 16); save(); });
+      d.querySelector('.fz-ok').onclick = function () { n.done = !n.done; n.up = new Date().toISOString().slice(0, 16); save(); draw(); };
+      d.querySelector('.fz-x').onclick = function () { notes.splice(i, 1); save(); draw(); };
+      var h = d.querySelector('.fz-h');
+      h.addEventListener('mousedown', function (ev) {
+        if (ev.target.tagName === 'BUTTON') return;
+        var sx = ev.pageX - d.offsetLeft, sy = ev.pageY - d.offsetTop;
+        function mv(e) { d.style.left = (e.pageX - sx) + 'px'; d.style.top = (e.pageY - sy) + 'px'; }
+        function up() { n.dx = d.offsetLeft - p.x - 14; n.dy = d.offsetTop - p.y - 6; save(); document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); }
+        document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up); ev.preventDefault();
+      });
+      document.body.appendChild(d);
+    });
+  }
+
+  function stopPick() { picking = false; document.body.classList.remove('fz-pick'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stopPick(); });
+  document.addEventListener('click', function (e) {
+    if (!picking || e.target.closest('.fz-bar,.fz-note')) return;
+    e.preventDefault(); e.stopPropagation();
+    var x = e.clientX + window.scrollX, y = e.clientY + window.scrollY, an = anchorOf(e.target), n = { x: x, y: y };
+    if (an) { var r = an.el.getBoundingClientRect(); n.a = { k: an.k, v: an.v }; n.ax = x - (r.left + window.scrollX); n.ay = y - (r.top + window.scrollY); }
+    n.q = pendingText || txt(e.target).slice(0, 60); n.where = whereOf(e.target); n.text = ''; n.at = new Date().toISOString().slice(0, 16);
+    notes.push(n); save(); stopPick(); pendingText = ''; draw();
+    var all = document.querySelectorAll('.fz-note textarea'); if (all.length) all[all.length - 1].focus();
+  }, true);
+  window.addEventListener('resize', function () { clearTimeout(window.__fzr); window.__fzr = setTimeout(draw, 200); });
+
+  function exportFile() {
+    var blob = new Blob([JSON.stringify({ file: FILE, saved: new Date().toISOString(), notes: notes }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (MODE === 'customer' ? 'My_notes_' : '付箋_') + FILE.replace(/\.html?$/, '') + '.json'; a.click();
+  }
+  function importFile() {
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = function () {
+      var f = inp.files[0]; if (!f) return; var rd = new FileReader();
+      rd.onload = function () { try { var d = JSON.parse(rd.result); var add = (d.notes || d || []);
+        var seen = {}; notes.forEach(function (n) { seen[n.at + n.q] = 1; });
+        add.forEach(function (n) { if (!seen[n.at + n.q]) notes.push(n); }); save(); draw(); toast(add.length + ' ' + T.loaded); } catch (e) { alert('JSON error'); } };
+      rd.readAsText(f, 'utf-8');
+    };
+    inp.click();
+  }
+
+  var bar = document.createElement('div'); bar.className = 'fz-bar';
+  bar.innerHTML = '<div class="fz-sub"><button data-a="add"><\/button><button data-a="copy"><\/button><button data-a="hide"><\/button><button data-a="exp"><\/button><button data-a="imp"><\/button><button data-a="clear"><\/button><\/div><button data-a="main"><\/button>';
+  bar.querySelectorAll('button').forEach(function (b) { b.textContent = T[b.dataset.a]; });
+  function badge() { var open = notes.filter(function (n) { return !n.done; }).length; bar.querySelector('[data-a=main]').textContent = T.main + (notes.length ? ' (' + open + '/' + notes.length + ')' : ''); }
+  bar.addEventListener('mousedown', function () { var s = window.getSelection(); pendingText = s ? String(s).replace(/\s+/g, ' ').trim().slice(0, 80) : ''; });
+  bar.addEventListener('click', function (e) {
+    var a = e.target.dataset && e.target.dataset.a; if (!a) return;
+    if (a === 'main') bar.classList.toggle('open');
+    if (a === 'add') { picking = true; document.body.classList.add('fz-pick'); toast(T.pick); }
+    if (a === 'hide') { visible = !visible; document.body.classList.toggle('fz-hidden', !visible); }
+    if (a === 'exp') exportFile();
+    if (a === 'imp') importFile();
+    if (a === 'clear') { if (notes.length && confirm(T.sure)) { notes = []; save(); draw(); } }
+    if (a === 'copy') {
+      var open = notes.filter(function (n) { return !n.done; });
+      if (!open.length) { toast(T.none); return; }
+      var out = T.head + ' ' + document.title + '\n' + FILE + '\n\n' + open.map(function (n) {
+        return '#' + (notes.indexOf(n) + 1) + ' ' + T.at + ': ' + (n.where || '') + '\n   ' + T.target + ': 「' + (n.q || '') + '」\n   ' + T.fix + ': ' + (n.text || '');
+      }).join('\n\n');
+      (navigator.clipboard ? navigator.clipboard.writeText(out) : Promise.reject()).then(function () { toast(T.copied); }, function () { window.prompt('Copy:', out); });
+    }
+  });
+  document.body.appendChild(bar);
+  badge(); draw();
+  window.addEventListener('load', draw);   // 画像などの読み込み後にもう一度位置合わせ
+})();
+</script><!--FUSEN-END-->
+</body>
+</html>

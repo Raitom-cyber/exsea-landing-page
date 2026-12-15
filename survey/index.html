@@ -36,13 +36,13 @@ details{margin-top:14px;border-top:1px dashed #cfd9e1;padding-top:8px}summary{cu
   <div class="cover"><b>Car Import Guide</b><span class="cl">23 terms · sample Invoice &amp; B/L · calculator</span><i>EXSEA · JAPAN</i></div>
   <div><span class="free">FREE · 60 SECONDS</span>
   <h1>Answer 2 quick questions — get your free Car Import Guide</h1>
-  <p>Open it right after you answer. Your <b>country version</b> (with your port and a price calculator) follows within 1 business day.</p></div>
+  <p>Open it right after you answer. Your <b>country version</b> (with your port and a price calculator) follows within 1–2 business days.</p></div>
 </div></header>
 <main>
   <div class="card" id="ok">
     <b style="font-size:19px">Thank you — your guide is ready.</b>
     <a class="btn b-or" id="guide" href="#">📘 Open my free Car Import Guide</a>
-    <p>Tom from EXSEA will send your <b>country version</b> (your port, FOB / C&amp;F / CIF and a price calculator) within 1 business day<span id="via"></span>.</p>
+    <p>Tom from EXSEA will send your <b>country version</b> (your port, FOB / C&amp;F / CIF and a price calculator) within 1–2 business days<span id="via"></span>.</p>
     <a class="btn b-wa" id="wa2" href="#">Message Tom on WhatsApp now</a>
     <a class="btn b-bl" id="site2" href="#">See live stock on the new EXSEA website</a>
   </div>
@@ -66,6 +66,7 @@ details{margin-top:14px;border-top:1px dashed #cfd9e1;padding-top:8px}summary{cu
     <div class="err" id="e3">Please give a WhatsApp number or an email, so we can send your country version.</div>
     <label for="company">Company name <span class="small">(optional)</span></label>
     <input type="text" id="company" autocomplete="organization">
+    <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
     <details>
       <summary>Tell us more (optional) — helps us send the right cars</summary>
@@ -79,8 +80,8 @@ details{margin-top:14px;border-top:1px dashed #cfd9e1;padding-top:8px}summary{cu
     </details>
 
     <button class="btn b-or" type="submit" id="go">Get my free guide →</button>
-    <div class="get"><span>✓ Free</span><span>✓ Instant</span><span>✓ No spam — we only reply to you</span></div>
-    <p class="small">EXSEA Co., Ltd., 8F Fujihara Bld., 1-18-15 Kyomachibori, Nishi-ku, Osaka, Japan. We use your answer only to reply to you.</p>
+    <div class="get"><span>✓ Free</span><span>✓ Instant</span><span>✓ No spam</span></div>
+    <p class="small">EXSEA Co., Ltd., 8F Fujihara Bld., 1-18-15 Kyomachibori, Nishi-ku, Osaka, Japan. We use your answer only to reply to you and to suggest cars that fit your needs. Reply STOP any time.</p>
   </form>
 
   <div class="card">
@@ -108,7 +109,7 @@ const waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Tom, 
 const siteUrl = 'https://cars.exsea.net/?ref=SURVEY_' + (cc || 'XX') + '&utm_source=' + src + '&utm_medium=survey';
 ['wa1', 'wa2'].forEach(i => $(i).href = waUrl);
 $('site2').href = siteUrl; $('talk').href = TALK;
-$('guide').href = GUIDE + '?c=' + (cc || 'XX') + '&s=' + src;
+$('guide').href = GUIDE + '?' + (cc ? 'c=' + cc + '&' : '') + 's=' + src;
 const show = (id, on) => $(id).style.display = on ? 'block' : 'none';
 $('f').onsubmit = async e => {
   e.preventDefault();
@@ -116,25 +117,34 @@ $('f').onsubmit = async e => {
   const wishEl = document.querySelector('input[name=wish]:checked');
   const wa = $('wa').value.trim(), email = $('email').value.trim(), country = $('country').value.trim();
   const okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const okWa = !wa || wa.replace(/[^0-9]/g, '').length >= 7;
   show('e1', !diffs.length); show('e2', !wishEl);
-  $('e3').textContent = !okEmail ? 'Please check the email address.' : 'Please give a WhatsApp number or an email, so we can send your country version.';
-  show('e3', (!wa && !email) || !okEmail);
+  $('e3').textContent = !okEmail ? 'Please check the email address.' : !okWa ? 'Please check the WhatsApp / phone number (with country code).' : 'Please give a WhatsApp number or an email, so we can send your country version.';
+  show('e3', (!wa && !email) || !okEmail || !okWa);
   $('country').style.borderColor = country ? '' : '#c0392b';
-  if (!diffs.length || !wishEl || (!wa && !email) || !okEmail || !country) { (document.querySelector('.err[style*=block]') || $('country')).scrollIntoView({block: 'center'}); return; }
+  if (!diffs.length || !wishEl || (!wa && !email) || !okEmail || !okWa || !country) { (document.querySelector('.err[style*=block]') || $('country')).scrollIntoView({block: 'center'}); return; }
   $('go').disabled = true; $('go').textContent = 'Sending...';
   const c = v => String(v).replace(/\s*\|\s*/g, ' / ').replace(/\s+/g, ' ').trim();
   const msg = ['CALL: ' + wishEl.value, 'COUNTRY: ' + c(country).slice(0, 40), 'SRC: ' + src, 'VOL: ' + $('vol').value, 'BUDGET: ' + $('bud').value, 'CARS: ' + c($('cars').value).slice(0, 120), 'MORE: ' + c($('more').value)].join(' | ');
   const body = {market: cc || 'XX', cur: 'USD', agent: 'T', buyer_code: 'SURVEY',
     buyer: {name: $('name').value, company: $('company').value, wa: wa, email: email, port: country, msg: msg},
     picks: diffs.map(d => ({ref: 'Q-DIFF', car: d, price: 0, offer: '', note: ''})).concat([{ref: 'Q-CALL', car: wishEl.value, price: 0, offer: '', note: ''}]),
-    list_made: 'survey-2026-12', rate_used: 0};
+    list_made: 'survey-2026-12', rate_used: 0, hp: $('hp').value};
   let ok = false;
-  try { const r = await fetch(API, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)}); ok = r.ok; } catch (x) {}
+  for (let t = 0; t < 2 && !ok; t++) {   // 1回だけやり直す
+    try { const r = await fetch(API, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)}); ok = r.ok; } catch (x) {}
+    if (!ok && t === 0) await new Promise(r => setTimeout(r, 1500));
+  }
+  try { localStorage.setItem('exsea-contact', JSON.stringify({wa: wa, email: email, country: country, company: $('company').value, cc: cc, src: src})); } catch (x) {}
   if (ok) {
-    try { localStorage.setItem('exsea-contact', JSON.stringify({wa: wa, email: email, country: country, company: $('company').value, cc: cc, src: src})); } catch (x) {}
     $('via').textContent = wa && email ? ' by WhatsApp or email' : wa ? ' by WhatsApp' : ' by email';
-    $('f').style.display = 'none'; show('ok', true); scrollTo(0, 0);
-  } else { $('go').disabled = false; $('go').textContent = 'Get my free guide →'; alert('Sorry, it did not send. Please message us on WhatsApp instead.'); location.href = waUrl; }
+  } else {
+    // 送れなくてもガイドは渡す。答えはWhatsAppの文に入れて、押せば届くようにする（取りこぼさない）
+    const full = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Tom, my answers for the free Car Import Guide:\nCountry: ' + country + '\nHard right now: ' + diffs.join(', ') + '\nI would like: ' + wishEl.value + (email ? '\nEmail: ' + email : '') + ($('company').value ? '\nCompany: ' + $('company').value : ''));
+    ['wa1', 'wa2'].forEach(i => $(i).href = full);
+    $('via').textContent = ' – our form had a problem, so please tap "WhatsApp" below once to send us your answers';
+  }
+  $('f').style.display = 'none'; show('ok', true); scrollTo(0, 0);
 };
 </script>
 <!--FUSEN--><!--FUSEN-START--><script>window.FUSEN_MODE='customer'</script><script>/* 付箋キット（成長エンジンHQ/付箋キット/fusen.js） */
