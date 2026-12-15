@@ -117,6 +117,7 @@ footer{background:var(--navy);color:#cfe0ef;padding:18px 56px;font-size:13px;lin
  <div class="c g"><h3>3. Duties &amp; taxes are different in every country</h3>Import duty, excise, VAT and registration fees are set by your government and change often. Our calculator shows the cost <b>up to your port</b> — not your local taxes. Before you pay, ask a <b>licensed customs clearing agent</b> in your country (or a friend who already imports) for the total.<div class="jp">関税・物品税・付加価値税・登録費は国ごとに違い、よく変わる。計算機は港まで。払う前に現地の通関業者や輸入している知り合いに総額を聞く</div></div>
 </div>
 <div class="help">🤝 <b>Don’t know who to ask?</b> Tell us your country and city. We can try to find a clearing agent, or someone near you who already imports from Japan, for you to talk to. We can’t promise, but we will look.<div class="jp">相談相手がいなければ、国と町を教えてもらえれば、通関業者や日本から輸入している人を探してみる（約束はしない）</div></div>
+<div class="help" style="border-color:#1e8a4a;background:#eefaf2">🔒 <b>Pay safely:</b> pay only to the company bank account of <b>EXSEA Co., Ltd. in Japan</b>, shown on our Invoice. We never ask you to pay a personal account. If anyone asks you to pay somewhere else, message Tom first.<div class="jp">支払いは日本のEXSEA株式会社の会社口座だけ。個人口座には頼まない。ほかの口座を言われたらまずTomに確認を</div></div>
 </section>
 <section class="xs" style="background:#eaf3fa" id="register"><h2><span class="num">7</span>Find cars yourself — register on the new EXSEA website (6 steps)</h2><div class="jp">新しいEXSEAサイトに登録して、自分で車を探す6ステップ</div>
 <p class="lead">Our stock and 50+ Japanese auctions every day, with the original auction sheet and real photos. You choose — we bid, inspect, document and ship.</p>
@@ -128,11 +129,12 @@ footer{background:var(--navy);color:#cfe0ef;padding:18px 56px;font-size:13px;lin
 <form class="ask" id="askf" novalidate>
  <label for="askcar_car">Car link or stock / chassis number *</label><input id="askcar_car" placeholder="https://cars.exsea.net/...   or   GK3-1317766">
  <label for="askcar_q">Your question</label><textarea id="askcar_q" maxlength="300" placeholder="e.g. Is it allowed in my country? What is the CIF price to Mombasa?"></textarea>
+ <input id="askcar_hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
  <div class="row"><div><label for="askcar_wa">WhatsApp / phone</label><input id="askcar_wa" type="tel"></div><div><label for="askcar_em">Email</label><input id="askcar_em" type="email"></div></div>
  <label for="askcar_cty">Your country</label><input id="askcar_cty">
  <div class="err" id="askcar_err"></div>
  <button type="submit" id="askcar_go">Ask about this car →</button>
- <div class="ok" id="askcar_ok"><b>Thank you — we got it.</b> Tom from EXSEA will reply within 1 business day. <a id="askcar_wa2" href="#">Faster? WhatsApp us now</a>.</div>
+ <div class="ok" id="askcar_ok"><b>Thank you — we got it.</b> Tom from EXSEA will reply within 1–2 business days. <a id="askcar_wa2" href="#">Faster? WhatsApp us now</a>.</div>
 </form>
 <div class="cta2"><a id="askcar_wa1" href="https://wa.me/818015037757" target="_blank" style="background:#25d366">WhatsApp Tom (+81 80 1503 7757)</a><a href="https://go.exsea.net/TALK-T-guide" target="_blank" style="background:#0f2f45">Book a free 30-min online call</a></div>
 </section>
@@ -141,16 +143,16 @@ footer{background:var(--navy);color:#cfe0ef;padding:18px 56px;font-size:13px;lin
  var $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search), c={};
  try{c=JSON.parse(localStorage.getItem('exsea-contact')||'{}')}catch(e){}
  $('askcar_wa').value=c.wa||''; $('askcar_em').value=c.email||''; $('askcar_cty').value=c.country||'';
- var cc=(q.get('c')||c.cc||'XX').toUpperCase().replace(/[^A-Z]/g,'').slice(0,2)||'XX';
+ var cc=((q.get('c')&&q.get('c')!=='XX'?q.get('c'):'')||c.cc||'XX').toUpperCase().replace(/[^A-Z]/g,'').slice(0,2)||'XX';
  var cl=function(v){return String(v).replace(/\s*\|\s*/g,' / ').replace(/\s+/g,' ').trim()};
  var wa=function(car){return 'https://wa.me/818015037757?text='+encodeURIComponent('Hello Tom, I would like to ask about this car: '+(car||''))};
  $('askf').onsubmit=async function(e){
   e.preventDefault(); var car=$('askcar_car').value.trim(), w=$('askcar_wa').value.trim(), em=$('askcar_em').value.trim(), err=$('askcar_err');
-  var bad=!car?'Please paste the car link or number.':(!w&&!em)?'Please give a WhatsApp number or an email so we can reply.':(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))?'Please check the email address.':'';
+  var bad=!car?'Please paste the car link or number.':(!w&&!em)?'Please give a WhatsApp number or an email so we can reply.':(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))?'Please check the email address.':(w&&w.replace(/[^0-9]/g,'').length<7)?'Please check the WhatsApp / phone number (with country code).':'';
   err.textContent=bad; err.style.display=bad?'block':'none'; if(bad) return;
   $('askcar_go').disabled=true; $('askcar_go').textContent='Sending...';
   var body={market:cc,cur:'USD',agent:'T',buyer_code:'ASKCAR',buyer:{name:'',company:c.company||'',wa:w,email:em,port:$('askcar_cty').value,
-   msg:['COUNTRY: '+cl($('askcar_cty').value).slice(0,40),'SRC: guide','CAR: '+cl(car).slice(0,150),'Q: '+cl($('askcar_q').value)].join(' | ')},picks:[{ref:'ASK',car:car.slice(0,80),price:0,offer:'',note:''}],list_made:'import-guide-2026-12',rate_used:0};
+   msg:['COUNTRY: '+cl($('askcar_cty').value).slice(0,40),'SRC: '+(cl(q.get('s')||c.src||'guide').replace(/[^a-z0-9]/gi,'').slice(0,12)||'guide'),'CAR: '+cl(car).slice(0,150),'Q: '+cl($('askcar_q').value)].join(' | ')},picks:[{ref:'ASK',car:car.slice(0,80),price:0,offer:'',note:''}],list_made:'import-guide-2026-12',rate_used:0,hp:($('askcar_hp')||{}).value||''};
   var ok=false; try{var r=await fetch('https://go.exsea.net/_pick',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); ok=r.ok}catch(x){}
   if(ok){$('askcar_ok').style.display='block'; $('askcar_wa2').href=wa(car); $('askcar_go').textContent='Sent ✓'}
   else{$('askcar_go').disabled=false; $('askcar_go').textContent='Ask about this car →'; location.href=wa(car)}
