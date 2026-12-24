@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CX-5 to Maputo - cost calculator</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Segoe UI",Arial,sans-serif;color:#1b2430;background:#eef2f6;font-size:17px;line-height:1.42}.w{max-width:540px;margin:0 auto;padding-bottom:90px}.top{background:#0b2545;color:#fff;padding:20px 18px 16px}.top h1{font-size:23px}.top p{color:#d8e8f5;font-size:15px}
+.c{background:#fff;border-radius:14px;margin:14px 12px 0;padding:16px}label,.q{display:block;font-weight:700;color:#0b2545;margin-top:16px}.q:first-child{margin-top:0}input,select{width:100%;font-size:19px;padding:11px;border:2px solid #b9c4cf;border-radius:10px;margin-top:5px;background:#fff;color:#1b2430}
+.cars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}@media(max-width:470px){.cars{grid-template-columns:1fr}}.in li{list-style:none;padding:6px 0 6px 26px;position:relative}.in li:before{content:"\2713";position:absolute;left:2px;color:#0b6b4f;font-weight:700}.in.no li:before{content:"\2013";color:#b85c00}h4{color:#0b2545;font-size:16px;margin-top:10px}.cars button{font:inherit;font-size:15px;text-align:left;padding:11px;border:2px solid #b9c4cf;border-radius:10px;background:#fff;cursor:pointer;color:#1b2430}.cars button b{display:block;font-size:17px;color:#0b2545}.cars button[aria-pressed=true]{border-color:#0b6b4f;background:#e9f6f0}
+small{display:block;color:#4d5866;font-size:14px;margin-top:4px}.res{text-align:center}.res b{display:block;font-size:38px;color:#0b6b4f;line-height:1.2}.res span{color:#4d5866;font-size:15px}.bar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:14px 0 6px}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e3e8ed}.row:last-child{border:0}.row b{text-align:right;white-space:nowrap}.row b em{display:block;font-style:normal;font-weight:400;font-size:14px;color:#4d5866}.dot{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px}.t{font-weight:700}h3{color:#0b2545;font-size:18px}.sm{font-size:14px;color:#4d5866;margin:14px 16px}.tx{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}.tx th,.tx td{padding:7px 6px;border-bottom:1px solid #d5dce4;text-align:left;vertical-align:top}.tx th{background:#eef2f6;font-size:12.5px}.tx th:last-child,.tx td:last-child,#cmp td:not(:first-child),#cmp th:not(:first-child){text-align:right;white-space:nowrap}.tx .tt td{font-weight:700;background:#fff1e0}.tx small{display:block;font-weight:400}.why{margin:4px 0 8px;padding-left:20px;font-size:14px}
+</style></head><body><div class="w">
+<div class="top"><h1>CX-5 to Maputo: your total cost</h1><p>Choose a car and see what you pay, and when</p></div>
+<div class="c"><div class="q">1. Car</div><div class="cars"><button data-p="1110000" aria-pressed="false"><b>White 2013</b>KEEFW-113234<br>¥1,110,000</button><button data-p="1190000" aria-pressed="true"><b>Red 2014</b>KEEFW-116483<br>¥1,190,000</button><button data-p="1050000" aria-pressed="false"><b>Red 2012 4WD</b>KEEAW-100282<br>¥1,050,000</button></div>
+<label for="p">CIF Maputo price (yen, fixed)</label><input id="p" type="number" inputmode="numeric" step="5000" value="1190000"><small>All costs up to Maputo port. For another car, type its price.</small>
+<label for="r">2. Tax relief for returning residents</label><select id="r"><option value="0">No relief (plan with this)</option><option value="d">Customs duty removed, only if Customs confirms</option></select>
+<label for="m">3. Port, clearing agent and registration in Maputo (US$)</label><input id="m" type="number" inputmode="numeric" step="50" value="0"><small>Ask your clearing agent and type the amount here. It is 0 until then.</small>
+<label for="x">4. Yen for US$1 (for the tax estimate only)</label><input id="x" type="number" inputmode="decimal" step="0.1" value="161.8"></div>
+<div class="c"><div class="res">Total estimate<b id="tot"></b><span id="toty"></span></div><div class="bar" id="bar"></div>
+<div class="row"><span><i class="dot" style="background:#1d6fa5"></i>Car to Maputo (CIF)</span><b id="a"></b></div><div class="row"><span><i class="dot" style="background:#b85c00"></i>Import taxes</span><b id="t"></b></div><div class="row"><span><i class="dot" style="background:#6b7785"></i>Port, agent, registration</span><b id="l"></b></div></div>
+<div class="c"><h3>Import taxes in Mozambique</h3><table class="tx"><tr><th>Tax</th><th>Rate</th><th>Charged on</th><th>Amount</th></tr><tr><td>Customs duty</td><td>20%</td><td>CIF price</td><td id="d1"></td></tr><tr><td>Consumption tax (ICE)</td><td>30%</td><td>CIF price</td><td id="d2"></td></tr><tr><td>VAT (IVA)</td><td>16%</td><td>CIF + duty + ICE</td><td id="d3"></td></tr><tr id="rl"><td colspan="3">Tax relief</td><td id="d4"></td></tr><tr class="tt"><td colspan="3">Total tax<small id="pc"></small></td><td id="d5"></td></tr></table><h4>Compare the 3 cars (no relief)</h4><table class="tx" id="cmp"></table><h4>Why is it high?</h4><ul class="why"><li>VAT is charged on top of the other two taxes.</li><li>ICE is 30% for a petrol car more than 5 years old. It is 25% up to 5 years.</li><li>The taxes are based on the CIF price, so freight and insurance are included.</li></ul><small>You pay these taxes to the Mozambique government, not to EXSEA.</small></div>
+<div class="c"><h3>What the CIF price covers</h3><h4>Included: up to Maputo port</h4><ul class="in"><li>The car</li><li>Transport to the port in Japan</li><li>Export papers and customs in Japan</li><li>Intertek inspection before shipping</li><li>Sea freight to Maputo and marine insurance</li></ul><h4>Not included: you pay these</h4><ul class="in no"><li>Import duty and taxes in Mozambique (estimate above)</li><li>Maputo port charges and your clearing agent</li><li>Registration in Mozambique</li><li>Storage in Japan until the March ship: we will confirm</li></ul></div>
+<div class="c"><h3>What you pay to EXSEA</h3><div class="row"><span>CIF price (fixed in yen)</span><b id="e1"></b></div><div class="row"><span>Deposit</span><b>- ¥500,000</b></div><div class="row t"><span>Balance</span><b id="e2"></b></div></div>
+
+<p class="sm">For petrol cars of 1.5 to 3.0 litres that are more than 5 years old. Estimate only: Mozambique Customs (AT) decides the final tax and any relief. Car prices are for reference until we send the final invoice. Exchange rate: 24 December 2026.</p></div>
+<script>(function(){function q(i){return document.getElementById(i)}var B=[].slice.call(document.querySelectorAll('.cars button'));function n(x){return Math.round(x).toLocaleString('en-US')}function u(x){return 'US$'+n(x)}
+function calc(){var y=Math.max(0,+q('p').value||0),rv=q('r').value,r=+rv||0,m=Math.max(0,+q('m').value||0),x=Math.max(1,+q('x').value||1),p=Math.round(y/x),d=Math.round(p*.2),i=Math.round(p*.3),v=Math.round((p+d+i)*.16),g=d+i+v,o=rv==="d"?g-i-Math.round((p+i)*.16):Math.round(g*r),t=g-o,T=y+(t+m)*x;
+function s(id,k,z){q(id).innerHTML='¥'+n(z===undefined?k*x:z)+'<em>'+u(k)+'</em>'}q('tot').textContent='¥'+n(T);q('toty').textContent='about '+u(T/x)+(m?'':', before port and agent costs');s('a',p,y);s('t',t);s('l',m);q('e1').textContent='¥'+n(y);q('e2').textContent='¥'+n(Math.max(0,y-500000));q('d1').textContent=u(d);q('d2').textContent=u(i);q('d3').textContent=u(v);q('d4').textContent='- '+u(o);q('rl').style.display=o?'':'none';q('d5').textContent=u(t);q('pc').textContent='about '+(p?Math.round(t/p*100):0)+'% of the CIF price';q('cmp').innerHTML='<tr><th>Tax</th><th>Red 2014</th><th>White 2013</th><th>Red 2012</th></tr>'+(function(){var c=[1190000,1110000,1050000].map(function(z){var P=Math.round(z/x),D=Math.round(P*.2),I=Math.round(P*.3),V=Math.round((P+D+I)*.16);return [P,D,I,V,D+I+V]});return ['CIF price','Customs duty 20%','ICE 30%','VAT 16%','Total tax'].map(function(n,k){return '<tr'+(k==4?' class="tt"':'')+'><td>'+n+'</td>'+c.map(function(a){return '<td>'+("$"+a[k].toLocaleString('en-US'))+'</td>'}).join('')+'</tr>'}).join('')})();
+q('bar').innerHTML=[[p,'#1d6fa5'],[t,'#b85c00'],[m,'#6b7785']].map(function(z){return '<i style="flex:'+z[0]+' 0 0;background:'+z[1]+'"></i>'}).join('');B.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.p===y))})}
+B.forEach(function(b){b.onclick=function(){q('p').value=b.dataset.p;calc()}});['p','r','m','x'].forEach(function(i){q(i).addEventListener('input',calc)});calc()})()</script>
+<script>window.FUSEN_MODE='customer'</script><script>/* =========================================================
+   付箋キット fusen.js  v2 (2026-12-15)
+   どのHTMLにも入れる「直したい所に貼る付箋」。何度でも戻って書き足し・修正できる。
+   ・右下「📝 付箋」→「＋付箋を貼る」→ 直したい所をクリック（先に文字を選ぶと、その文言が入る）
+   ・書いた内容は自動保存。閉じても・ページを作り直しても残る（同じ見出し・カードの所に戻る）
+   ・各付箋の「✓」で「直した」に。一覧のコピーは「まだ直していない物」だけ
+   ・「💾 書き出し」で付箋をファイルに保存／「📂 読み込み」で戻す（別のパソコン・アプリでも続きができる）
+   ・お客様に送るファイル：script タグで window.FUSEN_MODE='customer' を先に入れると
+     「Notes / Questions」になり、コピーした質問をWhatsAppやメールで送ってもらえる
+   ・画像にするときは URL に ?shot（付箋を出さない）
+   ========================================================= */
+(function () {
+  if (/[?&]shot\b/.test(location.search)) return;
+  var MODE = window.FUSEN_MODE || 'edit';
+  var FILE = decodeURIComponent(location.pathname.split('/').pop() || 'page');
+  var KEY = 'fusen:' + decodeURIComponent(location.pathname);
+  var KEY2 = 'fusen-name:' + FILE;                      // 場所が変わっても同じファイル名なら拾う
+  var LANG = (document.documentElement.lang || 'ja').slice(0, 2) === 'en' ? 'en' : 'ja';
+  var T = {
+    ja: { main: '📝 付箋', add: '＋付箋を貼る', copy: '📋 一覧をコピー（未修正）', hide: '👁 表示/非表示', exp: '💾 書き出し', imp: '📂 読み込み', clear: '🗑 全部消す',
+          ph: 'どう直したい？（例：ここをもっと短く）', pick: '直したい所をクリック（Escでやめる）', copied: 'コピーしました。Claudeに貼って「付箋どおり直して」',
+          none: '未修正の付箋はありません', sure: '付箋を全部消しますか？（先に💾書き出しがおすすめ）', at: '場所', target: '対象の文言', fix: '直し', head: '【付箋の直し一覧】',
+          done: '直した', undo: '戻す', loaded: '件の付箋を読み込みました' },
+    en: { main: MODE === 'customer' ? '📝 Notes / Questions' : '📝 Notes', add: '+ Add a note here', copy: MODE === 'customer' ? '📋 Copy my questions' : '📋 Copy open notes',
+          hide: '👁 Show/Hide', exp: '💾 Save to file', imp: '📂 Load file', clear: '🗑 Clear all',
+          ph: MODE === 'customer' ? 'Your question or comment…' : 'What should change?', pick: 'Click where your note belongs (Esc to cancel)',
+          copied: MODE === 'customer' ? 'Copied. Paste it to us on WhatsApp or email.' : 'Copied. Paste to Claude: "fix as per notes"',
+          none: 'No open notes', sure: 'Delete all notes?', at: 'Where', target: 'Text', fix: MODE === 'customer' ? 'Question' : 'Fix',
+          head: MODE === 'customer' ? '[My questions about]' : '[Sticky-note fixes]', done: 'Done', undo: 'Reopen', loaded: 'notes loaded' }
+  }[LANG];
+
+  function load() {
+    try { var a = JSON.parse(localStorage.getItem(KEY) || 'null'); if (a) return a; } catch (e) {}
+    try { return JSON.parse(localStorage.getItem(KEY2) || '[]'); } catch (e) { return []; }
+  }
+  var notes = load(), visible = true, picking = false, pendingText = '';
+  function save() { var s = JSON.stringify(notes); try { localStorage.setItem(KEY, s); localStorage.setItem(KEY2, s); } catch (e) {} badge(); }
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.fz-bar{position:fixed;right:18px;bottom:18px;z-index:99999;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif}' +
+    '.fz-bar button{border:0;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px #0003;background:#ffd84d;color:#3a2e00}' +
+    '.fz-bar .fz-sub{display:none;flex-direction:column;gap:6px;align-items:flex-end}.fz-bar.open .fz-sub{display:flex}.fz-bar .fz-sub button{background:#fff;color:#222;font-size:13px}' +
+    '.fz-note{position:absolute;z-index:99998;width:240px;background:#fff6a8;border-radius:4px 4px 14px 4px;box-shadow:2px 4px 12px #0004;font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif;font-size:13px;transform:rotate(-1deg)}' +
+    '.fz-note.done{background:#e2f3e2;opacity:.75}.fz-note.done .fz-h{background:#b9e3b9}' +
+    '.fz-note .fz-h{display:flex;gap:6px;align-items:center;background:#ffe14d;padding:3px 6px 3px 8px;cursor:move;border-radius:4px 4px 0 0;font-weight:800;color:#5a4500}' +
+    '.fz-note .fz-h span{flex:1}.fz-note .fz-h button{cursor:pointer;border:0;background:#ffffff99;border-radius:6px;font-size:12px;font-weight:800;color:#5a4500;padding:1px 6px}' +
+    '.fz-note .fz-q{padding:4px 8px 0;color:#7a5a00;font-size:12px;max-height:48px;overflow:hidden}' +
+    '.fz-note textarea{width:100%;min-height:64px;border:0;background:transparent;resize:vertical;padding:6px 8px;font:inherit;outline:none}' +
+    '.fz-note .fz-t{font-size:10.5px;color:#8a7a40;padding:0 8px 5px;text-align:right}' +
+    '.fz-pin{position:absolute;z-index:99997;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e53935;border:2px solid #fff;box-shadow:0 1px 4px #0006}.fz-pin.done{background:#43a047}' +
+    '.fz-pick,.fz-pick *{cursor:crosshair!important}' +
+    '.fz-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:10px;z-index:100000;font-size:14px}' +
+    '.fz-hidden .fz-note,.fz-hidden .fz-pin{display:none}' +
+    '@media print{.fz-bar,.fz-note,.fz-pin,.fz-toast{display:none!important}}';
+  document.head.appendChild(css);
+
+  function toast(m) { var t = document.createElement('div'); t.className = 'fz-toast'; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2800); }
+  function txt(el) { return (el && el.innerText || '').replace(/\s+/g, ' ').trim(); }
+
+  // ---- 目印（作り直しても同じ所に戻るため）：data-k / id / 見出しの文字 ----
+  function anchorOf(el) {
+    var n = el;
+    while (n && n !== document.body) {
+      if (n.dataset && n.dataset.k) return { k: 'data-k', v: n.dataset.k, el: n };
+      if (n.id && !/^fz/.test(n.id)) return { k: 'id', v: n.id, el: n };
+      if (/^(H1|H2|H3|H4|TR|LI)$/.test(n.tagName)) return { k: 'text', v: n.tagName + '|' + txt(n).slice(0, 40), el: n };
+      n = n.parentElement;
+    }
+    return null;
+  }
+  function findAnchor(a) {
+    if (!a) return null;
+    if (a.k === 'data-k') return document.querySelector('[data-k="' + a.v + '"]');
+    if (a.k === 'id') return document.getElementById(a.v);
+    var p = a.v.split('|'), tag = p.shift(), want = p.join('|');
+    var list = document.getElementsByTagName(tag);
+    for (var i = 0; i < list.length; i++) if (txt(list[i]).slice(0, 40) === want) return list[i];
+    return null;
+  }
+  function posOf(n) {
+    var el = findAnchor(n.a);
+    if (el && el.offsetParent !== null) { var r = el.getBoundingClientRect(); return { x: r.left + window.scrollX + (n.ax || 0), y: r.top + window.scrollY + (n.ay || 0) }; }
+    return { x: n.x, y: n.y };
+  }
+  function whereOf(el) {
+    var parts = [], sec = el.closest ? el.closest('section,header,footer') : null;
+    if (sec) { var h = sec.querySelector('h1,h2'); if (h) parts.push(txt(h)); }
+    var card = el.closest ? el.closest('.card,.step,.box,.role,.doc,tr,li') : null;
+    if (card) { var h2 = card.querySelector('h3,h4,.ab,.doc-t,td'); parts.push(txt(h2 || card).slice(0, 40)); }
+    return parts.join(' > ') || el.tagName.toLowerCase();
+  }
+
+  function draw() {
+    document.querySelectorAll('.fz-note,.fz-pin').forEach(function (e) { e.remove(); });
+    notes.forEach(function (n, i) {
+      var p = posOf(n);
+      var pin = document.createElement('div'); pin.className = 'fz-pin' + (n.done ? ' done' : ''); pin.style.left = p.x + 'px'; pin.style.top = p.y + 'px';
+      document.body.appendChild(pin);
+      var d = document.createElement('div'); d.className = 'fz-note' + (n.done ? ' done' : '');
+      d.style.left = (p.x + 14 + (n.dx || 0)) + 'px'; d.style.top = (p.y + 6 + (n.dy || 0)) + 'px';
+      d.innerHTML = '<div class="fz-h"><span>#' + (i + 1) + (n.done ? ' ✓' : '') + '<\/span><button class="fz-ok"><\/button><button class="fz-x" title="delete">✕<\/button><\/div>' +
+        (n.q ? '<div class="fz-q"><\/div>' : '') + '<textarea><\/textarea><div class="fz-t"><\/div>';
+      if (n.q) d.querySelector('.fz-q').textContent = '「' + n.q + '」';
+      d.querySelector('.fz-ok').textContent = n.done ? T.undo : '✓ ' + T.done;
+      d.querySelector('.fz-t').textContent = (n.up || n.at || '').replace('T', ' ');
+      var ta = d.querySelector('textarea'); ta.placeholder = T.ph; ta.value = n.text || '';
+      ta.addEventListener('input', function () { n.text = ta.value; n.up = new Date().toISOString().slice(0, 16); save(); });
+      d.querySelector('.fz-ok').onclick = function () { n.done = !n.done; n.up = new Date().toISOString().slice(0, 16); save(); draw(); };
+      d.querySelector('.fz-x').onclick = function () { notes.splice(i, 1); save(); draw(); };
+      var h = d.querySelector('.fz-h');
+      h.addEventListener('mousedown', function (ev) {
+        if (ev.target.tagName === 'BUTTON') return;
+        var sx = ev.pageX - d.offsetLeft, sy = ev.pageY - d.offsetTop;
+        function mv(e) { d.style.left = (e.pageX - sx) + 'px'; d.style.top = (e.pageY - sy) + 'px'; }
+        function up() { n.dx = d.offsetLeft - p.x - 14; n.dy = d.offsetTop - p.y - 6; save(); document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); }
+        document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up); ev.preventDefault();
+      });
+      document.body.appendChild(d);
+    });
+  }
+
+  function stopPick() { picking = false; document.body.classList.remove('fz-pick'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stopPick(); });
+  document.addEventListener('click', function (e) {
+    if (!picking || e.target.closest('.fz-bar,.fz-note')) return;
+    e.preventDefault(); e.stopPropagation();
+    var x = e.clientX + window.scrollX, y = e.clientY + window.scrollY, an = anchorOf(e.target), n = { x: x, y: y };
+    if (an) { var r = an.el.getBoundingClientRect(); n.a = { k: an.k, v: an.v }; n.ax = x - (r.left + window.scrollX); n.ay = y - (r.top + window.scrollY); }
+    n.q = pendingText || txt(e.target).slice(0, 60); n.where = whereOf(e.target); n.text = ''; n.at = new Date().toISOString().slice(0, 16);
+    notes.push(n); save(); stopPick(); pendingText = ''; draw();
+    var all = document.querySelectorAll('.fz-note textarea'); if (all.length) all[all.length - 1].focus();
+  }, true);
+  window.addEventListener('resize', function () { clearTimeout(window.__fzr); window.__fzr = setTimeout(draw, 200); });
+
+  function exportFile() {
+    var blob = new Blob([JSON.stringify({ file: FILE, saved: new Date().toISOString(), notes: notes }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (MODE === 'customer' ? 'My_notes_' : '付箋_') + FILE.replace(/\.html?$/, '') + '.json'; a.click();
+  }
+  function importFile() {
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = function () {
+      var f = inp.files[0]; if (!f) return; var rd = new FileReader();
+      rd.onload = function () { try { var d = JSON.parse(rd.result); var add = (d.notes || d || []);
+        var seen = {}; notes.forEach(function (n) { seen[n.at + n.q] = 1; });
+        add.forEach(function (n) { if (!seen[n.at + n.q]) notes.push(n); }); save(); draw(); toast(add.length + ' ' + T.loaded); } catch (e) { alert('JSON error'); } };
+      rd.readAsText(f, 'utf-8');
+    };
+    inp.click();
+  }
+
+  var bar = document.createElement('div'); bar.className = 'fz-bar';
+  bar.innerHTML = '<div class="fz-sub"><button data-a="add"><\/button><button data-a="copy"><\/button><button data-a="hide"><\/button><button data-a="exp"><\/button><button data-a="imp"><\/button><button data-a="clear"><\/button><\/div><button data-a="main"><\/button>';
+  bar.querySelectorAll('button').forEach(function (b) { b.textContent = T[b.dataset.a]; });
+  function badge() { var open = notes.filter(function (n) { return !n.done; }).length; bar.querySelector('[data-a=main]').textContent = T.main + (notes.length ? ' (' + open + '/' + notes.length + ')' : ''); }
+  bar.addEventListener('mousedown', function () { var s = window.getSelection(); pendingText = s ? String(s).replace(/\s+/g, ' ').trim().slice(0, 80) : ''; });
+  bar.addEventListener('click', function (e) {
+    var a = e.target.dataset && e.target.dataset.a; if (!a) return;
+    if (a === 'main') bar.classList.toggle('open');
+    if (a === 'add') { picking = true; document.body.classList.add('fz-pick'); toast(T.pick); }
+    if (a === 'hide') { visible = !visible; document.body.classList.toggle('fz-hidden', !visible); }
+    if (a === 'exp') exportFile();
+    if (a === 'imp') importFile();
+    if (a === 'clear') { if (notes.length && confirm(T.sure)) { notes = []; save(); draw(); } }
+    if (a === 'copy') {
+      var open = notes.filter(function (n) { return !n.done; });
+      if (!open.length) { toast(T.none); return; }
+      var out = T.head + ' ' + document.title + '\n' + FILE + '\n\n' + open.map(function (n) {
+        return '#' + (notes.indexOf(n) + 1) + ' ' + T.at + ': ' + (n.where || '') + '\n   ' + T.target + ': 「' + (n.q || '') + '」\n   ' + T.fix + ': ' + (n.text || '');
+      }).join('\n\n');
+      (navigator.clipboard ? navigator.clipboard.writeText(out) : Promise.reject()).then(function () { toast(T.copied); }, function () { window.prompt('Copy:', out); });
+    }
+  });
+  document.body.appendChild(bar);
+  badge(); draw();
+  window.addEventListener('load', draw);   // 画像などの読み込み後にもう一度位置合わせ
+})();
+</script></body></html>
